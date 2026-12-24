@@ -1,0 +1,6 @@
+{
+  "min_words": 3,
+  "task": ["need to", "have to", "must", "todo", "to do", "remind me", "don't forget", "deadline", "call ", "buy ", "send ", "tomorrow", "by friday"],
+  "idea": ["idea", "what if", "maybe we", "could build", "imagine", "concept", "an app that", "we could"],
+  "ignore_patterns": ["[BLANK_AUDIO]", "[MUSIC]", "(silence)"]
+}

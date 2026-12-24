@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""pomodoro-log: collect focus sessions from the Cardputer pomodoro timer on your computer.
+
+  pomodoro-log listen [--log ~/pomodoro.jsonl]   sync the clock, then append every finished session as one JSON line
+  pomodoro-log stats                             ask for today / week / streak
+  pomodoro-log task "write the report"           set the task name shown on the device
+  pomodoro-log summary [--log FILE]              focus minutes today, read from the log (for agents and scripts)
+
+Transport: BLE by default (`pip install bleak`), or --port /dev/cu.usbmodemXXXX (`pip install pyserial`).
+Opening the USB serial port resets the board, so prefer BLE while a timer is running.
+"""
+import argparse, asyncio, datetime, json, os, sys, time
+
+SVC = "5e2b0c60-4f1a-4a8d-8c3e-2b7d9e1f6a01"
+RX = "5e2b0c61-4f1a-4a8d-8c3e-2b7d9e1f6a01"
+TX = "5e2b0c62-4f1a-4a8d-8c3e-2b7d9e1f6a01"
+DEFAULT_LOG = os.path.expanduser("~/pomodoro.jsonl")
+
+
+def time_line(now=None, tz_min=None):
+    now = int(time.time()) if now is None else now
+    if tz_min is None:
+        tz_min = -(time.altzone if time.localtime(now).tm_isdst > 0 else time.timezone) // 60
+    return json.dumps({"cmd": "time", "now": now, "tz": tz_min})
+
+
+def parse_event(line):
+    """A device line -> dict, or None if it is not a pomodoro_done event."""
+    try:
+        o = json.loads(line)
+    except ValueError:
+        return None
+    if not isinstance(o, dict) or o.get("event") != "pomodoro_done":
+        return None
+    return {"task": str(o.get("task", "")), "min": int(o.get("min", 0)), "today": int(o.get("today", 0))}
+
+
+def log_record(ev, ts=None):
+    return json.dumps({"ts": datetime.datetime.fromtimestamp(time.time() if ts is None else ts).astimezone().isoformat(timespec="seconds"), **ev})
+
+
+def minutes_today(path, today=None):
+    """Focus minutes and sessions logged today (local date) in the JSONL file."""
+    today = today or datetime.date.today().isoformat()
+    mins = n = 0
+    try:
+        for ln in open(path):
+            try:
+                r = json.loads(ln)
+            except ValueError:
+                continue
+            if str(r.get("ts", "")).startswith(today):
+                mins += int(r.get("min", 0)); n += 1
+    except FileNotFoundError:
+        pass
+    return mins, n
+
+
+class Lines:
+    """Splits a byte stream into complete lines."""
+    def __init__(self): self.buf = b""
+    def feed(self, data):
+        self.buf += data; out = []
+        while b"\n" in self.buf:
+            ln, self.buf = self.buf.split(b"\n", 1)
+            if ln.strip(): out.append(ln.decode(errors="replace").strip())
+        return out
+
+
+async def session_ble(handler, send, duration):
+    from bleak import BleakClient, BleakScanner
+    dev = await BleakScanner.find_device_by_filter(lambda d, ad: SVC in [u.lower() for u in (ad.service_uuids or [])], timeout=15)
+    if not dev:
+        raise RuntimeError("pomodoro timer not found over BLE")
+    ln = Lines()
+    async with BleakClient(dev, timeout=20) as c:
+        await c.start_notify(TX, lambda _, data: [handler(x) for x in ln.feed(bytes(data))])
+        for line in send:
+            b = (line + "\n").encode()
+            for i in range(0, len(b), 20):
+                await c.write_gatt_char(RX, b[i:i + 20], response=True)
+        end = time.time() + duration if duration else None
+        while c.is_connected and (end is None or time.time() < end):
+            await asyncio.sleep(0.5)
+
+
+def session_serial(port, handler, send, duration):
+    import serial
+    ln = Lines()
+    with serial.Serial(port, 115200, timeout=0.5) as s:
+        time.sleep(1.5)
+        for line in send:
+            s.write((line + "\n").encode())
+        end = time.time() + duration if duration else None
+        while end is None or time.time() < end:
+            for x in ln.feed(s.read(256)):
+                handler(x)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Cardputer pomodoro host helper")
+    ap.add_argument("cmd", choices=("listen", "stats", "task", "summary"))
+    ap.add_argument("name", nargs="?", default="")
+    ap.add_argument("--log", default=DEFAULT_LOG); ap.add_argument("--port", help="USB serial port instead of BLE")
+    a = ap.parse_args(argv)
+    if a.cmd == "summary":
+        m, n = minutes_today(a.log); print(json.dumps({"focus_min_today": m, "sessions_today": n})); return 0
+    send = [time_line()]
+    if a.cmd == "stats": send.append(json.dumps({"cmd": "stats"}))
+    if a.cmd == "task": send.append(json.dumps({"cmd": "task", "name": a.name}))
+
+    def handler(line):
+        ev = parse_event(line)
+        if ev and a.cmd == "listen":
+            with open(a.log, "a") as f: f.write(log_record(ev) + "\n")
+            print(f"session done: {ev['task'] or '-'} {ev['min']} min (today {ev['today']})", flush=True)
+        elif a.cmd in ("stats", "task"):
+            print(line, flush=True)
+
+    duration = None if a.cmd == "listen" else 4
+    try:
+        if a.port: session_serial(a.port, handler, send, duration)
+        else: asyncio.run(session_ble(handler, send, duration))
+    except KeyboardInterrupt:
+        pass
+    except Exception as e:
+        print(f"pomodoro-log: {e}", file=sys.stderr); return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

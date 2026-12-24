@@ -1,0 +1,7 @@
+.pio/
+# keys: the private key is never committed
+launcher-keys/
+*.seed.hex
+signing-seed.hex
+*.key
+release/

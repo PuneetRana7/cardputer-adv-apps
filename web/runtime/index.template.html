@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>__APP_TITLE__ | Cardputer in the browser</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../runtime/cardputer.css">
+</head>
+<body>
+<main class="cp">
+  <header>
+    <a class="back" href="../../" data-i18n="back">&larr; to the installer</a>
+    <h1>__APP_TITLE__</h1>
+    <span class="tag" data-i18n="tag">in the browser</span>
+  </header>
+  <div class="stage"><canvas id="screen" width="240" height="135" aria-label="Cardputer screen" data-i18n-aria="screen"></canvas></div>
+  <p id="status" class="status" data-i18n="loading">Loading…</p>
+  <div class="pad" id="pad">
+    <div class="pad-main">
+      <div class="dpad" role="group" aria-label="Arrows (Fn + ; , . /)" data-i18n-aria="arrows">
+        <button data-arrow="ArrowUp" type="button" aria-label="Up">&uarr;</button>
+        <button data-arrow="ArrowLeft" type="button" aria-label="Left">&larr;</button>
+        <span class="hub" aria-hidden="true"></span>
+        <button data-arrow="ArrowRight" type="button" aria-label="Right">&rarr;</button>
+        <button data-arrow="ArrowDown" type="button" aria-label="Down">&darr;</button>
+      </div>
+      <div id="actions" class="actions" role="group" aria-label="Action keys"></div>
+    </div>
+    <div class="pad-sub">
+      <div class="tiltbox"><div id="tilt" class="tilt" title="Board tilt: drag the dot" data-i18n-title="tilttip"><i></i></div><span data-i18n="tilt">tilt</span></div>
+      <button id="sensors" class="btn sub" type="button" title="Tilt with your phone (sensors)" data-i18n-title="senstip" data-i18n="sensors">sensors</button>
+      <button id="osk-toggle" class="btn sub osk-btn" type="button" data-i18n="kbd">keyboard</button>
+      <button id="g0" class="btn sub g0" type="button" title="G0 button (BtnA), on a computer: Insert" data-i18n-title="g0tip">G0</button>
+    </div>
+  </div>
+  <div id="osk" class="osk" aria-label="Cardputer keyboard" data-i18n-aria="oskl"></div>
+  <details class="help">
+    <summary data-i18n="controls">Controls</summary>
+    <p data-i18n-html="help1">Computer: letters, digits, Enter, Backspace, Tab and Space work as on the Cardputer. Arrows = Fn + <b>; , . /</b>. Fn = Alt, Shift, Ctrl, Opt = Cmd/Win, Esc = the "`" key. G0 = Insert or Home. Volume: Fn + "-" / "=" (that is Alt + "-" / "=").</p>
+    <p data-i18n-html="help2">Phone: use the on-screen keyboard. Fn, Shift, Ctrl, Opt, Alt: tap once (it lights up), then tap the key you need; holding works as a normal press. For volume: Fn, then "-" or "=". Tilt: "sensors" (allow access) or drag the "tilt" dot.</p>
+    <p data-i18n-html="help3">Sound starts after your first tap or key press on the page. High scores and settings are stored in this browser.</p>
+  </details>
+</main>
+<script src="../runtime/cardputer.js"></script>
+<script src="../runtime/share.js"></script>
+<script src="__APP_ID__.js"></script>
+<script>CP.start({ app: '__APP_ID__', factory: CardputerApp });</script>
+</body>
+</html>

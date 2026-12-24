@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""pager-send: send an alert to the Cardputer pager over BLE or Wi-Fi (HTTP).
+
+  pager-send --title "Build done" --body "all green" --priority normal --from ci
+  pager-send --title "Disk full" --priority urgent --via http --url http://192.168.1.50:8080 --token SECRET
+
+Environment: PAGER_URL, PAGER_TOKEN (so hooks need no flags). Transport: --via ble | http | auto (http if a URL is known, else BLE).
+BLE needs `pip install bleak`. HTTP uses only the standard library.
+"""
+import argparse, asyncio, json, os, sys, time, urllib.request, urllib.error
+
+SVC = "7a1d0b50-3e2f-4d6a-9b8c-1f0e5a4c9d01"
+RX = "7a1d0b51-3e2f-4d6a-9b8c-1f0e5a4c9d01"
+TX = "7a1d0b52-3e2f-4d6a-9b8c-1f0e5a4c9d01"
+PRIOS = ("low", "normal", "high", "urgent")
+LIMITS = {"from": 15, "title": 39, "body": 95}   # what the device stores; longer text is cut here, not silently there
+
+
+def clip(s, n):
+    s = " ".join(str(s).split())
+    return s if len(s) <= n else s[: n - 1] + "~"
+
+
+def build_payload(title="", body="", priority="normal", sender="agent", tune=None, now=None, tz_min=None):
+    if priority not in PRIOS:
+        raise ValueError(f"priority must be one of {', '.join(PRIOS)}")
+    title, body = clip(title, LIMITS["title"]), clip(body, LIMITS["body"])
+    if not title and not body:
+        raise ValueError("need a title or a body")
+    now = int(time.time()) if now is None else now
+    if tz_min is None:
+        tz_min = -(time.altzone if time.localtime(now).tm_isdst > 0 else time.timezone) // 60
+    p = {"from": clip(sender, LIMITS["from"]), "title": title, "body": body, "priority": priority, "now": now, "tz": tz_min}
+    if tune:
+        p["tune"] = tune
+    return p
+
+
+def chunks(line, size=20):
+    b = (line + "\n").encode()
+    return [b[i:i + size] for i in range(0, len(b), size)]
+
+
+def send_http(url, token, payload, timeout=8):
+    req = urllib.request.Request(url.rstrip("/") + "/pager", data=json.dumps(payload).encode(),
+                                 headers={"X-Token": token, "Content-Type": "application/json"}, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return json.loads(r.read().decode())
+    except urllib.error.HTTPError as e:
+        return json.loads(e.read().decode() or "{}") | {"http": e.code}
+
+
+async def send_ble(payload, name, timeout=15):
+    from bleak import BleakClient, BleakScanner
+    dev = await BleakScanner.find_device_by_filter(
+        lambda d, ad: SVC in [u.lower() for u in (ad.service_uuids or [])] or (name and d.name == name), timeout=timeout)
+    if not dev:
+        raise RuntimeError("pager not found over BLE (is it powered and in range?)")
+    got = asyncio.get_running_loop().create_future()
+    buf = bytearray()
+
+    def on_notify(_, data):
+        buf.extend(data)
+        if b"\n" in buf and not got.done():
+            got.set_result(json.loads(buf.split(b"\n")[0].decode()))
+
+    async with BleakClient(dev, timeout=timeout) as c:
+        await c.start_notify(TX, on_notify)
+        for ch in chunks(json.dumps(payload, ensure_ascii=False)):
+            await c.write_gatt_char(RX, ch, response=True)
+        return await asyncio.wait_for(got, 8)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="send an alert to the Cardputer pager")
+    ap.add_argument("--title", default=""); ap.add_argument("--body", default="")
+    ap.add_argument("--priority", default="normal", choices=PRIOS)
+    ap.add_argument("--from", dest="sender", default=os.environ.get("PAGER_FROM", "agent"))
+    ap.add_argument("--tune", help="built-in tune name (chime ping drops rise knock tick done fanfare alert alarm)")
+    ap.add_argument("--via", choices=("auto", "ble", "http"), default="auto")
+    ap.add_argument("--url", default=os.environ.get("PAGER_URL", "")); ap.add_argument("--token", default=os.environ.get("PAGER_TOKEN", ""))
+    ap.add_argument("--ble-name", default="Cardputer-pager")
+    ap.add_argument("--quiet", action="store_true")
+    a = ap.parse_args(argv)
+    try:
+        payload = build_payload(a.title, a.body, a.priority, a.sender, a.tune)
+    except ValueError as e:
+        print(f"pager-send: {e}", file=sys.stderr); return 2
+    via = a.via if a.via != "auto" else ("http" if a.url else "ble")
+    try:
+        if via == "http":
+            if not a.url or not a.token:
+                print("pager-send: --url and --token (or PAGER_URL / PAGER_TOKEN) are required for http", file=sys.stderr); return 2
+            r = send_http(a.url, a.token, payload)
+        else:
+            r = asyncio.run(send_ble(payload, a.ble_name))
+    except Exception as e:   # a hook must never hang or crash the caller: report and exit non-zero
+        print(f"pager-send: {e}", file=sys.stderr); return 1
+    if not a.quiet:
+        print(json.dumps(r))
+    return 0 if r.get("ok") else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

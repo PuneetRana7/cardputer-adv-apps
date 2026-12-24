@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CARDPUTER FIRMWARE - flash apps over USB</title>
+<meta name="description" content="Install the launcher once, then add any of the apps below. Flash from the browser, no tools to install.">
+<link rel="canonical" href="https://glintparty.com/cardputer/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://glintparty.com/cardputer/">
+<meta property="og:title" content="Play it in your browser, then flash it — Cardputer ADV apps">
+<meta property="og:description" content="Apps and games for Cardputer ADV, most play right in your browser. Like one? Flash it over USB from the browser, no tools to install.">
+<meta property="og:image" content="https://glintparty.com/cardputer/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Play it in your browser, then flash it — Cardputer ADV apps">
+<meta name="twitter:description" content="Apps and games for Cardputer ADV, most play right in your browser. Like one? Flash it over USB from the browser, no tools to install.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="https://unpkg.com/esp-web-tools@10.4.0/dist/web/install-button.js?module"></script>
+</head><body>
+<div class="w"><header><span>Cardputer ADV / Firmware</span><span class="lang"><button data-l="en" class="on">EN</button> <button data-l="ru">RU</button> <button data-l="es">ES</button></span></header>
+<div class="hero banner"><h1>Cardputer <em>firmware</em></h1>
+<p class="lead" data-en="Install the launcher once, then add any of the apps below. Flash from the browser, no tools to install." data-ru="Поставьте лаунчер один раз, а дальше добавляйте любые приложения из списка. Прошивка прямо из браузера, ничего ставить не нужно." data-es="Instala el launcher una vez y añade cualquiera de las apps de abajo. Se graba desde el navegador, sin instalar nada."></p>
+<esp-web-install-button class="cta" manifest="manifest/launcher.json"><button slot="activate" class="btn btn-big" data-en="Install launcher" data-ru="Установить лаунчер" data-es="Instalar launcher">Install launcher</button>
+<div slot="unsupported" class="warn" data-en="Open in Chrome on a computer to flash." data-ru="Откройте в Chrome на компьютере." data-es="Abre en Chrome en una computadora para grabar."></div><div slot="not-allowed" class="warn" data-en="Open in Chrome on a computer to flash." data-ru="Откройте в Chrome на компьютере." data-es="Abre en Chrome en una computadora para grabar."></div></esp-web-install-button>
+<p class="hint" data-en="In an app, hold G0 (the side button) for 1.5 s to go back to the launcher (3 s in Days, Morse and Sleep noise)." data-ru="В приложении держите G0 (боковая кнопка) 1,5 с — выход в лаунчер (в «Днях», «Морзе» и «Ночном шуме» — 3 с)." data-es="En una app, mantén G0 (el botón lateral) 1,5 s para volver al launcher (3 s en Days, Morse y Sleep noise)."></p>
+<p class="hint" data-en="In the launcher, press u: it connects over Wi-Fi and installs and updates apps from the SD card." data-ru="В лаунчере нажмите u: он по Wi-Fi ставит и обновляет приложения с SD-карты." data-es="En el launcher pulsa u: por Wi-Fi instala y actualiza apps desde la tarjeta SD."></p>
+<div class="mosaic" id="mosaic" aria-hidden="true"></div></div>
+<section><h2 data-en="How to flash" data-ru="Как прошить" data-es="Cómo grabar el firmware">How to flash</h2>
+<div class="warn unsup" id="noserial" data-en="Web Serial is not available here. Open this page in Chrome or Edge on a computer." data-ru="Здесь нет Web Serial. Откройте страницу в Chrome или Edge на компьютере." data-es="Web Serial no está disponible aquí. Abre esta página en Chrome o Edge en una computadora."></div>
+<div class="steps">
+<div class="st"><b>1</b><h3 data-en="Open in Chrome" data-ru="Откройте в Chrome" data-es="Abre en Chrome">Open in Chrome</h3><p data-en="Use Chrome or Edge on a computer. Safari, Firefox and phones will not work." data-ru="Chrome или Edge на компьютере. Safari, Firefox и телефон не подойдут." data-es="Chrome o Edge en una computadora. Safari, Firefox y los teléfonos no funcionan."></p></div>
+<div class="st"><b>2</b><h3 data-en="Plug in" data-ru="Подключите" data-es="Conecta">Plug in</h3><p data-en="Connect the Cardputer ADV with a USB-C cable." data-ru="Подключите Cardputer ADV кабелем USB-C." data-es="Conecta la Cardputer ADV con un cable USB-C."></p></div>
+<div class="st"><b>3</b><h3 data-en="Flash" data-ru="Прошейте" data-es="Graba">Flash</h3><p data-en="Press Flash and choose the port. No port? Hold G0 while plugging in." data-ru="Нажмите Flash и выберите порт. Порта нет? Держите G0 при подключении." data-es="Pulsa Flash y elige el puerto. ¿No aparece? Mantén pulsado G0 al conectar."></p></div>
+</div>
+<div class="ports"><h3 data-en="No device in the port list?" data-ru="Нет устройства в списке портов?" data-es="¿No aparece el dispositivo en la lista de puertos?">No device in the port list?</h3><ul>
+<li data-en="Turn the board on with the switch on its side." data-ru="Включите плату переключателем сбоку." data-es="Enciende la placa con el interruptor del lateral."></li>
+<li data-en="Use a USB cable that carries data (some only charge) and plug it straight into the computer, without a hub." data-ru="Нужен кабель с передачей данных (некоторые только заряжают), прямо в компьютер, без хаба." data-es="Usa un cable USB que transmita datos (algunos solo cargan) y conéctalo directo a la computadora, sin hub."></li>
+<li data-en="macOS: System Settings → Privacy &amp; Security → Allow accessories to connect → Always or Automatically When Unlocked. Then plug the board in again." data-ru="macOS: Системные настройки → Конфиденциальность и безопасность → Разрешать подключение аксессуаров (Accessories) → «Всегда» или «Автоматически, если разблокирован». Потом переподключите плату." data-es="macOS: Ajustes del Sistema → Privacidad y seguridad → Permitir que se conecten accesorios → Siempre o Automáticamente al desbloquear. Luego vuelve a conectar la placa."></li>
+<li data-en="No drivers needed (CP210x, CH34x): the port is called usbmodem…" data-ru="Драйверы CP210x/CH34x не нужны: порт называется usbmodem…" data-es="No hacen falta drivers (CP210x, CH34x): el puerto se llama usbmodem…"></li>
+</ul></div></section>
+<section><h2 data-en="Apps" data-ru="Приложения" data-es="Aplicaciones">Apps</h2><div class="note" data-en="Flashing a single app replaces the launcher. To get all apps back, install the launcher again." data-ru="Важно: отдельная прошивка заменяет лаунчер. Чтобы вернуть все приложения, поставьте лаунчер заново." data-es="Importante: grabar una app suelta reemplaza el launcher. Para recuperar todas las apps, instala el launcher de nuevo."></div><div class="cats" id="cats" role="tablist"></div><div class="tagbar" id="tagbar" hidden></div><div class="grid" id="grid"></div></section>
+<footer><span data-en="Source: " data-ru="Исходники: " data-es="Código fuente: ">Source: </span><a href="https://github.com/socaseinpoint/cardputer-signer">github.com/socaseinpoint/cardputer-signer</a></footer></div>
+<script src="app.js"></script>
+<script src="/header/header.js" defer></script>
+<script src="/footer/footer.js" defer></script>
+</body></html>

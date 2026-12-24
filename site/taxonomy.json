@@ -1,0 +1,30 @@
+{
+  "categories": [
+    {"id": "games", "en": "Games", "ru": "Игры", "es": "Juegos"},
+    {"id": "music", "en": "Music & sound", "ru": "Музыка и звук", "es": "Música y sonido"},
+    {"id": "tools", "en": "Tools", "ru": "Инструменты", "es": "Herramientas"},
+    {"id": "productivity", "en": "Productivity", "ru": "Продуктивность", "es": "Productividad"},
+    {"id": "system", "en": "System", "ru": "Система", "es": "Sistema"}
+  ],
+  "tags": {
+    "arcade": {"en": "arcade", "ru": "аркада", "es": "arcade"},
+    "puzzle": {"en": "puzzle", "ru": "головоломка", "es": "puzzle"},
+    "idle": {"en": "idle", "ru": "idle", "es": "idle"},
+    "rhythm": {"en": "rhythm", "ru": "ритм", "es": "ritmo"},
+    "racing": {"en": "racing", "ru": "гонки", "es": "carreras"},
+    "casino": {"en": "casino", "ru": "казино", "es": "casino"},
+    "pet": {"en": "pet", "ru": "питомец", "es": "mascota"},
+    "sensors": {"en": "sensors", "ru": "датчики", "es": "sensores"},
+    "offline": {"en": "offline", "ru": "офлайн", "es": "sin conexión"},
+    "microphone": {"en": "microphone", "ru": "микрофон", "es": "micrófono"},
+    "synth": {"en": "synth", "ru": "синтезатор", "es": "sintetizador"},
+    "wireless": {"en": "wireless", "ru": "беспроводное", "es": "inalámbrico"},
+    "agents": {"en": "agents", "ru": "агенты", "es": "agentes"},
+    "time": {"en": "time", "ru": "время", "es": "tiempo"},
+    "learning": {"en": "learning", "ru": "учёба", "es": "estudio"},
+    "random": {"en": "random", "ru": "случайность", "es": "azar"},
+    "stats": {"en": "stats", "ru": "статистика", "es": "estadísticas"},
+    "signature": {"en": "signature", "ru": "подпись", "es": "firma"},
+    "wifi": {"en": "Wi-Fi", "ru": "Wi-Fi", "es": "Wi-Fi"}
+  }
+}
