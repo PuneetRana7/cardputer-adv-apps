@@ -2,7 +2,7 @@
 
 32 apps and games for the [M5Stack Cardputer ADV](https://docs.m5stack.com/en/core/Cardputer-Adv): a card-sized computer with a 240x135 screen, a keyboard, a speaker and a microphone.
 
-**[Play them in the browser](https://glintparty.com/cardputer/)**, no device needed. Most of the apps run there, compiled from the same source as the firmware.
+**[Play them in the browser](https://currentharness.com/products/cardputer?from=gh)**, no device needed. 21 of the apps run there.
 
 | | | |
 | --- | --- | --- |
