@@ -1,6 +1,6 @@
 # dino
 
-An endless runner for the M5Stack Cardputer ADV, in the spirit of the browser dinosaur.
+An endless runner for the M5Stack Cardputer ADV.
 Jump over cacti, dodge pterodactyls (they appear after score 150), speed keeps climbing.
 Rendering goes through a full-screen `M5Canvas` sprite, so there is no flicker.
 

@@ -1,0 +1,35 @@
+name: Bug
+description: Something doesn't work or feels wrong
+labels: ["bug"]
+body:
+  - type: input
+    id: app
+    attributes:
+      label: Which app?
+      placeholder: cruise
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did you run it?
+      options:
+        - Browser on a computer
+        - Browser on a phone
+        - Cardputer ADV
+        - Original Cardputer
+        - Building it from source
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you pressed, what you expected and what you saw. A photo or screenshot helps. Please hide Wi-Fi names and passwords.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Browser, or how you installed it
+      placeholder: Chrome on Windows / from the launcher / pio run -t upload

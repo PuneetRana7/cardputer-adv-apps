@@ -124,7 +124,7 @@ The launcher updates itself over Wi-Fi; the web installer is needed only once. I
 | nvs | data | 0x9000 | 20 KB | settings of all firmwares (`vol`, `launcher`, each app's own namespace); same place as the Arduino default, so it survives the switch |
 | otadata | data | 0xe000 | 8 KB | which app boots; blank = factory |
 | factory | app | 0x10000 | 1.5 MB | the launcher (now 1.18 MB, 78.6 %) |
-| ota_0 | app | 0x190000 | 3.5 MB | the running app (biggest app today is about 1.1 MB) |
+| ota_0 | app | 0x190000 | 3.5 MB | the running app (the biggest app, carve, is about 1.6 MB) |
 | spiffs | data | 0x510000 | 2.9 MB | free |
 
 Total 0x800000. There is no ota_1: the launcher overwrites ota_0 on every start (a few seconds for 1 MB).
@@ -145,7 +145,7 @@ line**, so that any next reset goes back to the launcher:
 
 ## What apps do (done)
 
-Shared component `lib/launcher_return/launcher_return.h` (next to `lib/shared_volume`). Every app except launcher, deadhand, deathclock and dungeon has:
+Shared component `lib/launcher_return/launcher_return.h` (next to `lib/shared_volume`). Every app except launcher, deadhand and deathclock has it (signer has its own 3 s hold, see its README):
 
 1. `platformio.ini`: `-I${PROJECT_DIR}/../../lib/launcher_return` in `build_flags`. Nothing else changes: the same `firmware.bin` runs standalone
    (web installer, offset 0) and from `ota_0` under the launcher (the image does not depend on the partition offset); the app's own partition

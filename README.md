@@ -1,25 +1,35 @@
-# cardputer-adv-apps
+# Cardputer ADV apps
 
-32 apps and games for the [M5Stack Cardputer ADV](https://docs.m5stack.com/en/core/Cardputer-Adv): a card-sized computer with a 240x135 screen, a keyboard, a speaker and a microphone.
-
-**[Play them in the browser](https://currentharness.com/products/cardputer?from=gh)**, no device needed. 21 of the apps run there.
+32 small games and apps for the [M5Stack Cardputer ADV](https://docs.m5stack.com/en/core/Cardputer-Adv), a card-sized computer with a keyboard and a 240x135 screen. The code is open (MIT), and you can add your own game.
 
 | | | |
 | --- | --- | --- |
 | ![Cruise](site/screens/cruise.png) | ![Drums](site/screens/drums.png) | ![Frog farm](site/screens/frogfarm.png) |
-| ![Drones & Noise](site/screens/drone.png) | ![Skate](site/screens/skate.png) | ![Casino](site/screens/casino.png) |
+| ![Drones & Noise](site/screens/drone.png) | ![Skate](site/screens/skate.png) | ![Rhythm](site/screens/rhythm.png) |
+
+**[Try them in the browser](https://currentharness.com/products/cardputer?from=gh)** · [Put them on your Cardputer](#put-it-on-your-cardputer) · [Add your own game](#add-your-own-game)
+
+21 of the apps are on that page. You don't need a Cardputer or an account to play them.
 
 ## Put it on your Cardputer
 
 You need Chrome or Edge on a computer and a USB-C cable that carries data.
 
-1. Open [glintparty.com/cardputer](https://glintparty.com/cardputer/).
+1. Open the installer: [glintparty.com/cardputer](https://glintparty.com/cardputer/).
 2. Plug the board in and press **Install launcher**. No port in the list? Hold G0 (the side button) while plugging in.
 3. In the launcher press `u`. It joins your Wi-Fi and downloads apps to the microSD card.
 
-To leave an app, hold G0 for 1.5 seconds (3 seconds in Days, Morse and Sleep noise).
+To leave an app, hold G0 for 1.5 seconds (3 seconds in Days, Morse, Signer and Sleep noise).
 
 You can also flash one app on its own. It replaces the launcher until you install the launcher again.
+
+## Add your own game
+
+One folder in `apps/` is one game. The rules can live in a plain C++ header, so you can test them on your computer, and most games can be played in the browser before they ever touch a board.
+
+- **Have a game or a fix?** [CONTRIBUTING.md](CONTRIBUTING.md) goes from a copied folder to a pull request.
+- **Have only an idea?** [Open an issue](https://github.com/socaseinpoint/cardputer-adv-apps/issues/new/choose).
+- **Have a Cardputer ADV?** Tell us how an app sounds and feels on it. Some have never been tried on a real board.
 
 ## What is inside
 
@@ -75,7 +85,7 @@ You can also flash one app on its own. It replaces the launcher until you instal
 
 The computer side of the last three lives in [cardputer-signer](https://github.com/socaseinpoint/cardputer-signer).
 
-Every app has its own README with keys and details. Not every app has been tested on a real board: where that is so, the README says it.
+Every app has its own README with keys and details. Eight apps have never run on a real board, and their READMEs say so: Carve, Drones & Noise, Dungeon, Morse, Pager, Pomodoro, Study and Synth.
 
 ## Build
 

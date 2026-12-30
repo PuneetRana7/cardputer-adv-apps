@@ -25,7 +25,7 @@ Sound goes through one function, `playTone` in `src/main.cpp`.
 ## Build and test
 
 ```sh
-pio run                 # firmware (never run `pio run -t upload` from a script while a board is attached to someone else's session)
+pio run                 # firmware
 pio test -e native      # rules, RTP of every game (1M rounds), whole-app walks, drawing bounds
 tools/screens/render.sh out.png 16   # PNG of sample screens (needs Google Chrome)
 ```

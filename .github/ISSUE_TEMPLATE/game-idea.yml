@@ -1,0 +1,26 @@
+name: Game or app idea
+description: Something you'd like to play or use on a Cardputer
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What is the idea?
+      description: What do you do in it, and what makes it fun or useful? A sketch helps.
+    validations:
+      required: true
+  - type: input
+    id: controls
+    attributes:
+      label: Which keys would it use?
+      placeholder: Space to jump, arrows to move
+  - type: dropdown
+    id: build
+    attributes:
+      label: Would you like to build it?
+      options:
+        - "Yes"
+        - "Yes, with some help"
+        - "No, just sharing the idea"
+    validations:
+      required: true
